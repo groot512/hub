@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>당신의 야망이 AI 에이전트의 병목이다 — 애디 오스마니 핵심 인사이트</title>
+  <meta name="description" content="클로드 코드 팀 엔지니어 애디 오스마니가 전하는 AI 에이전트 활용법 8가지 관점 요약. 작은 일만 맡기면 작은 결과만 얻는다." />
+  <meta property="og:title" content="당신의 야망이 AI 에이전트의 병목이다 (Addy Osmani)" />
+  <meta property="og:description" content="6일 만에 800만 뷰를 기록한 클로드 코드 엔지니어의 AI 워크플로우 재설계 8가지 인사이트" />
+  <meta property="og:type" content="article" />
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --surface: #131a2b;
+      --surface-2: #1a2338;
+      --border: #26324d;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --accent-warm: #f59e0b;
+      --success: #10b981;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      word-break: keep-all;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 상단 읽기 진행바 */
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      z-index: 1000;
+      transition: width 0.1s ease-out;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 40px 20px 80px;
+    }
+
+    /* 히어로 섹션 */
+    .hero {
+      background: radial-gradient(circle at top right, rgba(56, 189, 248, 0.14), transparent 55%),
+                  radial-gradient(circle at bottom left, rgba(129, 140, 248, 0.12), transparent 55%),
+                  var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 40px 32px;
+      margin-bottom: 36px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+
+    .badge.warm {
+      background: rgba(245, 158, 11, 0.12);
+      color: var(--accent-warm);
+      border-color: rgba(245, 158, 11, 0.25);
+    }
+
+    h1 {
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      font-weight: 800;
+      line-height: 1.28;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+      background: linear-gradient(135deg, #ffffff 30%, #bae6fd 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .source-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.15s ease, background 0.15s ease;
+      cursor: pointer;
+      border: 1px solid var(--border);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0b0f19;
+      border-color: var(--accent);
+    }
+
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+    }
+
+    /* 핵심 요약 배너 */
+    .tldr-box {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.08), rgba(129, 140, 248, 0.08));
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 22px 24px;
+      margin-bottom: 40px;
+    }
+
+    .tldr-title {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .tldr-text {
+      font-size: 1.08rem;
+      font-weight: 600;
+    }
+
+    /* 섹션 타이틀 */
+    .section-heading {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin: 44px 0 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* 인포그래픽 다이어그램 카드 */
+    .diagram-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 32px;
+    }
+
+    .diagram-caption {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      text-align: center;
+      margin-top: 12px;
+    }
+
+    /* 인터랙티브 배수 탐색기 */
+    .scale-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .scale-tab {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 12px 8px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .scale-tab.active {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .scale-panel {
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 20px;
+      border: 1px solid var(--border);
+    }
+
+    .scale-panel h4 {
+      color: var(--accent);
+      margin-bottom: 8px;
+      font-size: 1.05rem;
+    }
+
+    /* 8가지 관점 카드 그리드 */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      transition: border-color 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .card-num {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .timestamp {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      background: var(--surface-2);
+      padding: 3px 8px;
+      border-radius: 6px;
+      text-decoration: none;
+    }
+
+    .timestamp:hover {
+      color: var(--accent);
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: #ffffff;
+    }
+
+    .card p {
+      color: #cbd5e1;
+      font-size: 0.96rem;
+      margin-bottom: 12px;
+    }
+
+    .action-tip {
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(16, 185, 129, 0.22);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+      color: #a7f3d0;
+    }
+
+    .action-tip strong {
+      color: var(--success);
+    }
+
+    /* 인용구 블록 */
+    .quote-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      margin: 36px 0;
+      text-align: center;
+    }
+
+    .quote-box blockquote {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #f8fafc;
+      margin-bottom: 10px;
+    }
+
+    .quote-box cite {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      font-style: normal;
+    }
+
+    /* 푸터 */
+    footer {
+      margin-top: 56px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        padding: 28px 20px;
+      }
+      .scale-tabs {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .card {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+
+  <main class="container">
+    <!-- 히어로 -->
+    <header class="hero">
+      <div class="badge-row">
+        <span class="badge">Claude Code 팀 엔지니어 인사이트</span>
+        <span class="badge warm">X 800만 뷰 화제의 아티클 정리</span>
+      </div>
+      <h1>당신의 야망이<br />AI 에이전트의 병목이다</h1>
+      <p class="hero-sub">
+        전 구글 크롬 개발자 경험 총괄이자 현 앤트로픽(Anthropic) 클로드 코드 엔지니어 <strong>애디 오스마니(Addy Osmani)</strong>가 제시하는 AI 활용의 8가지 패러다임 전환
+      </p>
+      <div class="source-links">
+        <a href="https://x.com/addyosmani/status/2128026328871952420" target="_blank" rel="noopener" class="btn btn-primary">
+          원문 X(트위터) 글 보기 ↗
+        </a>
+        <a href="https://youtu.be/vXrTBF366WA" target="_blank" rel="noopener" class="btn btn-secondary">
+          해설 유튜브 영상 보기 ▶
+        </a>
+        <button type="button" class="btn btn-secondary" id="copyLinkBtn">
+          페이지 링크 복사
+        </button>
+      </div>
+    </header>
+
+    <!-- 한 줄 핵심 요약 -->
+    <section class="tldr-box">
+      <div class="tldr-title">Core Insight</div>
+      <div class="tldr-text">
+        "AI 에이전트를 써도 일이 그대로라면, AI 실력이 아니라 우리가 맡기는 일의 크기와 기존 업무 방식이 병목입니다."
+      </div>
+    </section>
+
+    <!-- 시각 다이어그램: 공장 전기화 비유 -->
+    <h2 class="section-heading">⚡ 왜 AI를 써도 생산성이 제자리일까? (공장 전기화의 교훈)</h2>
+    <div class="diagram-card">
+      <svg viewBox="0 0 760 210" width="100%" height="auto" role="img" aria-label="1900년대 공장 전기화와 AI 업무 재설계 비교 다이어그램">
+        <rect x="10" y="15" width="340" height="175" rx="14" fill="#1a2338" stroke="#334155" stroke-width="1.5"/>
+        <text x="180" y="48" fill="#94a3b8" font-size="13" font-weight="700" text-anchor="middle">1단계: 기존 방식 + AI (속도만 개선)</text>
+        <text x="180" y="76" fill="#f8fafc" font-size="15" font-weight="700" text-anchor="middle">증기기관 축에 전기 모터만 연결</text>
+        <line x1="50" y1="102" x2="310" y2="102" stroke="#64748b" stroke-width="4" stroke-dasharray="8 4"/>
+        <rect x="65" y="116" width="60" height="32" rx="6" fill="#334155"/>
+        <rect x="150" y="116" width="60" height="32" rx="6" fill="#334155"/>
+        <rect x="235" y="116" width="60" height="32" rx="6" fill="#334155"/>
+        <text x="180" y="172" fill="#cbd5e1" font-size="12.5" text-anchor="middle">보고서 2시간 → 30분 단축 후 또 보고서 작성</text>
+
+        <path d="M 362 102 L 398 102" stroke="#38bdf8" stroke-width="3" marker-end="url(#arrow)"/>
+        <defs>
+          <marker id="arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+          </marker>
+        </defs>
+
+        <rect x="410" y="15" width="340" height="175" rx="14" fill="#13263a" stroke="#38bdf8" stroke-width="1.5"/>
+        <text x="580" y="48" fill="#38bdf8" font-size="13" font-weight="700" text-anchor="middle">2단계: 구조 재설계 + AI (10배 도약)</text>
+        <text x="580" y="76" fill="#ffffff" font-size="15" font-weight="700" text-anchor="middle">기계마다 개별 모터 + 공정 재배치</text>
+        <rect x="455" y="104" width="68" height="42" rx="8" fill="#0284c7"/>
+        <text x="489" y="129" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">목표·기준</text>
+        <rect x="546" y="104" width="68" height="42" rx="8" fill="#0284c7"/>
+        <text x="580" y="129" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">통째 위임</text>
+        <rect x="637" y="104" width="68" height="42" rx="8" fill="#10b981"/>
+        <text x="671" y="129" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">자동 검증</text>
+        <text x="580" y="172" fill="#bae6fd" font-size="12.5" text-anchor="middle">계획 자체를 백지에서 재설계하여 10배 결과 도출</text>
+      </svg>
+      <p class="diagram-caption">경제사학자 폴 데이비드(Paul David)의 「발전기와 컴퓨터」 사례를 AI 업무 전환에 대입한 구조도</p>
+    </div>
+
+    <!-- 인터랙티브 배수 탐색기 -->
+    <h2 class="section-heading">📊 나는 지금 AI를 몇 배로 쓰고 있을까? (클릭해서 비교)</h2>
+    <div class="diagram-card">
+      <div class="scale-tabs" role="tablist">
+        <button class="scale-tab active" data-scale="2x">2배 (손이 빨라짐)</button>
+        <button class="scale-tab" data-scale="5x">5배 (병목 노출)</button>
+        <button class="scale-tab" data-scale="10x">10배 (계획이 바뀜)</button>
+        <button class="scale-tab" data-scale="100x">100배 (판이 바뀜)</button>
+      </div>
+      <div class="scale-panel" id="scalePanel">
+        <h4>2배 단계 — 대부분이 머물러 있으면서 10배라고 착각하는 구간</h4>
+        <p>기존 업무 루틴 그대로 메일 초안, 요약, 단순 코딩 속도만 높인 상태입니다. 일하는 방식이 바뀌지 않아 결국 더 많은 잡무를 처리하게 됩니다.</p>
+      </div>
+    </div>
+
+    <!-- 8가지 관점 상세 카드 -->
+    <h2 class="section-heading">🧭 애디 오스마니의 8가지 핵심 관점</h2>
+    <div class="cards-grid">
+      <article class="card">
+        <div class="card-header">
+          <span class="card-num">INSIGHT 01</span>
+          <a href="https://youtu.be/vXrTBF366WA?t=59" target="_blank" rel="noopener" class="timestamp">▶ 00:59</a>
+        </div>
+        <h3>AI를 쓰는데 왜 내 일은 그대로일까</h3>
+        <p>알파벳 X의 아스트로 텔러(Astro Teller)는 "10% 개선보다 10배 개선이 오히려 쉽다"고 말합니다. 10%는 기존 방식을 쥐어짜야 하지만, 10배는 방식을 처음부터 새로 짜기 때문입니다.</p>
+        <div class="action-tip"><strong>실천 포인트:</strong> 기존 루틴의 소요 시간을 줄이는 데 그치지 말고, 업무 흐름 자체를 재배치하세요.</div>
+      </article>
+
+      <article class="card">
+        <div class="card-header">
+          <span class="card-num">INSIGHT 02</span>
+          <a href="https://youtu.be/vXrTBF366WA?t=180" target="_blank" rel="noopener" class="timestamp">▶ 03:00</a>
+        </div>
+        <h3>'AI는 작은 일에나 쓸 만하다'는 착각</h3>
+        <p>신입사원에게 복사만 시키면 기획력을 알 수 없듯, 작은 일만 시키면 AI의 진짜 실력을 볼 수 없습니다. 글 제목의 '야망(Ambition)'은 거창한 꿈이 아니라 <strong>AI에게 맡기는 목표의 크기</strong>입니다.</p>
+        <div class="action-tip"><strong>실천 포인트:</strong> 단위 작업 조각이 아니라 프로젝트 단위 전체를 통째로 맡겨보세요.</div>
+      </article>
+
+      <article class="card">
+        <div class="card-header">
+          <span class="card-num">INSIGHT 03</span>
+          <a href="https://youtu.be/vXrTBF366WA?t=259" target="_blank" rel="noopener" class="timestamp">▶ 04:19</a>
+        </div>
+        <h3>AI도 자기 실력을 낮춰 말한다</h3>
+        <p>AI는 인간이 쓴 글을 학습했기에 "이 작업은 3주 걸립니다"처럼 인간 기준의 보수적인 일정을 읊습니다. 사용자의 의심과 AI의 학습된 겸손, 두 벽을 모두 넘어야 합니다.</p>
+        <div class="action-tip"><strong>위임 3원칙:</strong> ① 큰 목표 부여 ② 넘지 말아야 할 선(제약) 명시 ③ 완료 기준만 주고 실행 순서는 AI에게 일임</div>
+      </article>
+
+      <article class="card">
+        <div class="card-header">
+          <span class="card-num">INSIGHT 04</span>
+          <a href="https://youtu.be/vXrTBF366WA?t=359" target="_blank" rel="noopener" class="timestamp">▶ 05:59</a>
+        </div>
+        <h3>크게 맡기면 엉터리(Slop)도 같이 늘어난다</h3>
+        <p>생성 비용이 2년 전보다 1,000배 싸지면서 겉만 그럴듯한 쓰레기 결과물(Slop)도 폭증했습니다. 구텐베르크 인쇄기 이후 출판의 핵심이 '인쇄'에서 '편집과 선별'로 옮겨간 것과 같습니다.</p>
+        <div class="action-tip"><strong>핵심 기준:</strong> 목표는 단순 10배가 아니라 <strong>'검증까지 끝낸 10배'</strong>입니다. 책임지고 배포할 수 없는 기능은 과감히 접으세요.</div>
+      </article>
+
+      <article class="card">
+        <div class="card-header">
+          <span class="card-num">INSIGHT 05</span>
+          <a href="https://youtu.be/vXrTBF366WA?t=449" target="_blank" rel="noopener" class="timestamp">▶ 07:29</a>
+        </div>
+        <h3>2배·5배를 건너뛰고 10배로 가되 '검증'은 건너뛰지 마라</h3>
+        <p>자동 검증 장치 없이 10배로 속도를 높이면 검토할 쓰레기에 깔려버립니다. 좋은 결과물의 기준을 먼저 정의하고, AI가 만든 결과를 되돌린(롤백) 비율을 추적하세요.</p>
+        <div class="action-tip"><strong>실천 포인트:</strong> 롤백 비율이 올라가면 작업을 키우기 전에 테스트·검증 기준부터 보완하세요.</div>
+      </article>
+
+      <article class="card">
+        <div class="card-header">
+          <span class="card-num">INSIGHT 06</span>
+          <a href="https://youtu.be/vXrTBF366WA?t=555" target="_blank" rel="noopener" class="timestamp">▶ 09:15</a>
+        </div>
+        <h3>석 달짜리 일, 왜 3일에는 안 될까 ('30으로 나누기')</h3>
+        <p>예상 기간을 30으로 나누어 질문하면 진짜 병목이 드러납니다. 제작 자체는 AI가 하루 만에 끝내지만, 부서 확인 지연, 불필요한 3중 회의, 체크리스트 부재가 속도를 막고 있습니다.</p>
+        <div class="action-tip"><strong>실천 포인트:</strong> 한 달 추측 대신 하루 만에 프로토타입을 내놓고 한 달간 실제 사용자 반응을 얻으세요.</div>
+      </article>
+
+      <article class="card">
+        <div class="card-header">
+          <span class="card-num">INSIGHT 07</span>
+          <a href="https://youtu.be/vXrTBF366WA?t=658" target="_blank" rel="noopener" class="timestamp">▶ 10:58</a>
+        </div>
+        <h3>새 사장이 온다면 뭐부터 바꿀까 (100배 질문)</h3>
+        <p>1985년 인텔의 앤디 그로브는 기존 메모리 사업을 버리고 마이크로프로세서로 회사를 재편했습니다. 단, 만들기 쉬워졌다고 무분별하게 기능을 늘리면 유지보수 지옥에 빠집니다.</p>
+        <div class="action-tip"><strong>실험 2대 규칙:</strong> 출시 전 ① 유지 기준(예: 30일 후 주간 활성 15%)과 ② 미달 시 폐기 날짜를 먼저 못 박으세요.</div>
+      </article>
+
+      <article class="card">
+        <div class="card-header">
+          <span class="card-num">INSIGHT 08</span>
+          <a href="https://youtu.be/vXrTBF366WA?t=754" target="_blank" rel="noopener" class="timestamp">▶ 12:34</a>
+        </div>
+        <h3>AI가 못 해낸 일은 '불가능 목록'에 적어 둔다</h3>
+        <p>AI 모델은 몇 달마다 도약합니다. 오늘 실패한 작업을 '불가능 목록' 파일에 기록해 두고, 새 모델이 나올 때 더 정교한 맥락과 함께 다시 시켜보세요.</p>
+        <div class="action-tip"><strong>실천 포인트:</strong> 지금 하는 일 중 AI의 한계를 가장 잘 시험해 볼 '큰 일 하나'를 골라 오늘 바로 맡겨보세요.</div>
+      </article>
+    </div>
+
+    <!-- 인용구 -->
+    <div class="quote-box">
+      <blockquote>"우리가 쫓겨나고 이사회가 새 사장을 데려온다면, 그 사람은 뭘 할까요?<br />그럼 우리가 이 방을 나갔다가 다시 들어와서 그 일을 직접 합시다."</blockquote>
+      <cite>— 앤디 그로브(Andy Grove) &amp; 고든 무어(Gordon Moore), 1985년 인텔 대전환 일화</cite>
+    </div>
+
+    <!-- 출처 푸터 -->
+    <footer>
+      <div><strong>원문 아티클:</strong> Addy Osmani, <em>"Your Ambition is your Agent's Bottleneck"</em> (2026.12.02) — <a href="https://x.com/addyosmani/status/2128026328871952420" target="_blank" rel="noopener">https://x.com/addyosmani/status/2128026328871952420</a></div>
+      <div><strong>해설 영상:</strong> AI 비밀무기 | 직장인 AI 실전 공략 — <a href="https://youtu.be/vXrTBF366WA" target="_blank" rel="noopener">https://youtu.be/vXrTBF366WA</a></div>
+    </footer>
+  </main>
+
+  <script>
+    // 상단 스크롤 진행바
+    window.addEventListener("scroll", () => {
+      const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+      const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const progress = scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0;
+      document.getElementById("progressBar").style.width = progress + "%";
+    });
+
+    // 배수별 인터랙티브 탭
+    const scaleData = {
+      "2x": {
+        title: "2배 단계 — 대부분이 머물러 있으면서 10배라고 착각하는 구간",
+        desc: "기존 업무 루틴 그대로 메일 초안, 요약, 단순 코딩 속도만 높인 상태입니다. 일하는 방식이 바뀌지 않아 결국 더 많은 잡무를 처리하게 됩니다."
+      },
+      "5x": {
+        title: "5배 단계 — 기존 프로세스의 병목이 드러나는 구간",
+        desc: "2배 때 쓰던 방식을 더 열심히 한다고 5배가 되지 않습니다. 의사결정 지연, 불필요한 승인 절차 등 업무가 막혀 있는 지점을 고쳐야 하는 단계입니다."
+      },
+      "10x": {
+        title: "10배 단계 — 계획과 워크플로우가 바뀌는 구간",
+        desc: "좋은 결과물의 기준을 먼저 문서화하고 자동 검증 장치를 세팅한 뒤, 작업 단위를 통째로 위임합니다. 단순 생성이 아니라 '검증된 10배'를 달성합니다."
+      },
+      "100x": {
+        title: "100배 단계 — 사업과 역할의 판이 바뀌는 구간",
+        desc: "'지금 하는 일을 어떻게 더 빨리 할까?'가 아니라 '오늘 백지에서 새로 시작한다면 무엇을 만들까?'를 묻고 조직과 프로덕트를 재정의합니다."
+      }
+    };
+
+    document.querySelectorAll(".scale-tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".scale-tab").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const item = scaleData[btn.dataset.scale];
+        const panel = document.getElementById("scalePanel");
+        panel.innerHTML = `<h4>${item.title}</h4><p>${item.desc}</p>`;
+      });
+    });
+
+    // 현재 페이지 URL 복사 버튼
+    document.getElementById("copyLinkBtn").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        const btn = document.getElementById("copyLinkBtn");
+        const original = btn.textContent;
+        btn.textContent = "링크가 복사되었습니다 ✓";
+        setTimeout(() => (btn.textContent = original), 2000);
+      } catch (e) {
+        alert("주소창의 URL을 복사해 공유해 주세요!");
+      }
+    });
+  </script>
+</body>
+</html>
