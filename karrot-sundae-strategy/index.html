@@ -297,6 +297,19 @@
   }
   .toTop.show{opacity:1;transform:none;pointer-events:auto;}
 
+  /* ---------- narrow screens: tables become cards ---------- */
+  @media (max-width:560px){
+    .tw{overflow:visible;border:0;background:transparent;border-radius:0;}
+    table.stack{display:block;width:100%;font-size:14.5px;}
+    table.stack thead{display:none;}
+    table.stack tbody{display:block;}
+    table.stack tr{display:block;border:1px solid var(--line);border-radius:14px;background:#fff;margin:0 0 10px;padding:9px 0 5px;}
+    table.stack tbody th{display:block;width:auto;padding:0 13px 7px;border-top:0;background:transparent;font-size:14.5px;font-weight:800;color:var(--ink);white-space:normal;line-height:1.5;}
+    table.stack td{display:block;padding:5px 13px;border-top:0;}
+    table.stack td::before{content:attr(data-th);display:block;font-size:11.5px;font-weight:800;color:var(--muted);margin-bottom:1px;}
+    table.stack td:empty{display:none;}
+  }
+
   /* ---------- wider screens ---------- */
   @media (min-width:600px){
     main{padding:22px 20px 80px;}
@@ -590,16 +603,16 @@
 
       <h3 class="sub">2.2 사업자 인증·광고 심사에서 요구될 수 있는 서류</h3>
       <div class="tw">
-        <table>
+        <table class="stack">
           <caption>서류 · 필요한 경우 · 확인 사항</caption>
           <thead><tr><th>서류</th><th>필요한 경우</th><th>확인 사항</th></tr></thead>
           <tbody>
-            <tr><th>사업자등록증</th><td>비즈프로필 사업자 인증</td><td>사업자 인증의 기본 서류. 상품 판매를 신청하면 통장 사본도 함께 필요합니다.</td></tr>
-            <tr><th>영업신고증</th><td>식품을 제조·가공·판매하는 업종</td><td>당근은 식품 관련 업종(제조·가공·조리·소분·운반·진열 포함)에 영업신고증 또는 사업자등록증을 요구할 수 있습니다.</td></tr>
-            <tr><th>축산물판매업<br>신고증</th><td>축산물(돼지 소창·선지 등)을 취급하는 경우</td><td>농·수·임·축산물 판매업은 광고 집행 시 사업자 인증이 필요하고, 축산물은 축산물판매업신고증 제출이 필수입니다. <b>순대는 돼지 소창·선지 등 축산물을 원료로 쓰므로, 취급 형태에 따라 이 서류가 필요할 수 있습니다.</b></td></tr>
-            <tr><th>통신판매업<br>신고증</th><td>자사몰(davidfood.co.kr)을 광고에 연결할 때</td><td>랜딩페이지 푸터에 사업자정보와 신고번호를 표기하면 제출을 생략할 수 있습니다. 현재 자사몰은 신고 준비 중입니다(2.3).</td></tr>
-            <tr><th>통장 사본</th><td>당근 '상품 판매' 기능 신청</td><td>정산받을 계좌 등록과 세금계산서 발행용 연락처 입력에 사용합니다.</td></tr>
-            <tr><th>HACCP 인증서</th><td>당근 필수 서류는 아님</td><td>소개글·광고 소재에서 신뢰를 주는 자료. 심사에서 요구되지는 않지만 사본을 준비해 두면 상담에 유리합니다.</td></tr>
+            <tr><th>사업자등록증</th><td data-th="필요한 경우">비즈프로필 사업자 인증</td><td data-th="확인 사항">사업자 인증의 기본 서류. 상품 판매를 신청하면 통장 사본도 함께 필요합니다.</td></tr>
+            <tr><th>영업신고증</th><td data-th="필요한 경우">식품을 제조·가공·판매하는 업종</td><td data-th="확인 사항">당근은 식품 관련 업종(제조·가공·조리·소분·운반·진열 포함)에 영업신고증 또는 사업자등록증을 요구할 수 있습니다.</td></tr>
+            <tr><th>축산물판매업<br>신고증</th><td data-th="필요한 경우">축산물(돼지 소창·선지 등)을 취급하는 경우</td><td data-th="확인 사항">농·수·임·축산물 판매업은 광고 집행 시 사업자 인증이 필요하고, 축산물은 축산물판매업신고증 제출이 필수입니다. <b>순대는 돼지 소창·선지 등 축산물을 원료로 쓰므로, 취급 형태에 따라 이 서류가 필요할 수 있습니다.</b></td></tr>
+            <tr><th>통신판매업<br>신고증</th><td data-th="필요한 경우">자사몰(davidfood.co.kr)을 광고에 연결할 때</td><td data-th="확인 사항">랜딩페이지 푸터에 사업자정보와 신고번호를 표기하면 제출을 생략할 수 있습니다. 현재 자사몰은 신고 준비 중입니다(2.3).</td></tr>
+            <tr><th>통장 사본</th><td data-th="필요한 경우">당근 '상품 판매' 기능 신청</td><td data-th="확인 사항">정산받을 계좌 등록과 세금계산서 발행용 연락처 입력에 사용합니다.</td></tr>
+            <tr><th>HACCP 인증서</th><td data-th="필요한 경우">당근 필수 서류는 아님</td><td data-th="확인 사항">소개글·광고 소재에서 신뢰를 주는 자료. 심사에서 요구되지는 않지만 사본을 준비해 두면 상담에 유리합니다.</td></tr>
           </tbody>
         </table>
       </div>
@@ -610,14 +623,14 @@
       <h3 class="sub">2.3 자사몰을 광고 랜딩으로 쓸 때 — 지금 상태 점검</h3>
       <p>자사몰로 유입시키는 광고는 랜딩페이지 하단에 아래 항목이 모두 보여야 합니다. 2026년 12월 10일 확인 기준, 신의한순대 공식몰은 회사정보 페이지에는 항목이 갖춰져 있지만 <b>메인·상품 페이지 하단 푸터에는 주소·전화·이메일만 노출</b>되어 있습니다.</p>
       <div class="tw">
-        <table>
+        <table class="stack">
           <thead><tr><th>항목</th><th>자사몰 기재 내용</th><th>상태</th></tr></thead>
           <tbody>
-            <tr><th>상호</th><td>다윗 식품</td><td>확인됨 (회사정보)</td></tr>
-            <tr><th>대표자</th><td>신흥훈</td><td>확인됨 (회사정보)</td></tr>
-            <tr><th>사업자등록번호</th><td>542-05-03340</td><td>확인됨 (회사정보)</td></tr>
-            <tr><th>통신판매업<br>신고번호</th><td><b>신고준비중</b></td><td><b style="color:#C2410C">보완 필요</b></td></tr>
-            <tr><th>주소·연락처</th><td>38347 1층 경상북도 청도군 청도읍 월곡1길 29 / 054-372-2325</td><td>확인됨 (푸터)</td></tr>
+            <tr><th>상호</th><td data-th="자사몰 기재 내용">다윗 식품</td><td data-th="상태">확인됨 (회사정보)</td></tr>
+            <tr><th>대표자</th><td data-th="자사몰 기재 내용">신흥훈</td><td data-th="상태">확인됨 (회사정보)</td></tr>
+            <tr><th>사업자등록번호</th><td data-th="자사몰 기재 내용">542-05-03340</td><td data-th="상태">확인됨 (회사정보)</td></tr>
+            <tr><th>통신판매업<br>신고번호</th><td data-th="자사몰 기재 내용"><b>신고준비중</b></td><td data-th="상태"><b style="color:#C2410C">보완 필요</b></td></tr>
+            <tr><th>주소·연락처</th><td data-th="자사몰 기재 내용">38347 1층 경상북도 청도군 청도읍 월곡1길 29 / 054-372-2325</td><td data-th="상태">확인됨 (푸터)</td></tr>
           </tbody>
         </table>
       </div>
@@ -662,14 +675,14 @@
 
       <h3 class="sub">2.5 서류별 발급처</h3>
       <div class="tw">
-        <table>
+        <table class="stack">
           <thead><tr><th>서류</th><th>발급처</th><th>준비 시 유의</th></tr></thead>
           <tbody>
-            <tr><th>사업자등록증</th><td>홈택스 또는 세무서</td><td>사업자등록증명 발급 가능(민원 제출용)</td></tr>
-            <tr><th>영업신고증</th><td>관할 지자체 위생 부서</td><td>업종·시설 기준 확인 후 신고, 즉시 처리됨</td></tr>
-            <tr><th>축산물판매업<br>신고증</th><td>관할 지자체 축산 부서</td><td>축산물 취급 여부를 먼저 판단하고 신고</td></tr>
-            <tr><th>통신판매업<br>신고증</th><td>정부24 또는 민원실</td><td>자사몰을 운영하면 필요, 푸터에 번호 표기</td></tr>
-            <tr><th>직접 생산 증명</th><td>제조장 소재지 지자체</td><td>당근이 요구할 수 있는 경우에 대비해 사본 보관</td></tr>
+            <tr><th>사업자등록증</th><td data-th="발급처">홈택스 또는 세무서</td><td data-th="준비 시 유의">사업자등록증명 발급 가능(민원 제출용)</td></tr>
+            <tr><th>영업신고증</th><td data-th="발급처">관할 지자체 위생 부서</td><td data-th="준비 시 유의">업종·시설 기준 확인 후 신고, 즉시 처리됨</td></tr>
+            <tr><th>축산물판매업<br>신고증</th><td data-th="발급처">관할 지자체 축산 부서</td><td data-th="준비 시 유의">축산물 취급 여부를 먼저 판단하고 신고</td></tr>
+            <tr><th>통신판매업<br>신고증</th><td data-th="발급처">정부24 또는 민원실</td><td data-th="준비 시 유의">자사몰을 운영하면 필요, 푸터에 번호 표기</td></tr>
+            <tr><th>직접 생산 증명</th><td data-th="발급처">제조장 소재지 지자체</td><td data-th="준비 시 유의">당근이 요구할 수 있는 경우에 대비해 사본 보관</td></tr>
           </tbody>
         </table>
       </div>
@@ -776,11 +789,11 @@
       </ul>
 
       <div class="tw">
-        <table>
+        <table class="stack">
           <thead><tr><th>구분</th><th>내용</th></tr></thead>
           <tbody>
-            <tr><th>구매 유인</th><td>1팩만 사면 19,800원 + 배송비 4,500원 = <b>24,300원</b>, 3팩을 모으면 <b>59,400원에 배송비 0원</b>입니다. 공동구매를 권할수록 손님은 더 싸게 사고, 사업자는 같은 물량을 한 번에 보냅니다.</td></tr>
-            <tr><th>콘텐츠 소재</th><td>캠핑 장면, 아이스박스 개봉, 해동부터 끓이기까지 10~15분. 배송비 조건과 보관 방법(냉동 -18°C 이하, 제조일로부터 1년)을 소식 본문에 함께 적으면 문의가 줄어듭니다.</td></tr>
+            <tr><th>구매 유인</th><td data-th="내용">1팩만 사면 19,800원 + 배송비 4,500원 = <b>24,300원</b>, 3팩을 모으면 <b>59,400원에 배송비 0원</b>입니다. 공동구매를 권할수록 손님은 더 싸게 사고, 사업자는 같은 물량을 한 번에 보냅니다.</td></tr>
+            <tr><th>콘텐츠 소재</th><td data-th="내용">캠핑 장면, 아이스박스 개봉, 해동부터 끓이기까지 10~15분. 배송비 조건과 보관 방법(냉동 -18°C 이하, 제조일로부터 1년)을 소식 본문에 함께 적으면 문의가 줄어듭니다.</td></tr>
           </tbody>
         </table>
       </div>
@@ -805,14 +818,14 @@
 
       <h3 class="sub">4.3 두 트랙 비교</h3>
       <div class="tw">
-        <table>
+        <table class="stack">
           <thead><tr><th>구분</th><th>Track A · 가정 고객(B2C)</th><th>Track B · 지역 사업자(B2B)</th></tr></thead>
           <tbody>
-            <tr><th>목표 손님</th><td>캠핑·가족 모임, 동네 공동구매를 찾는 가정</td><td>분식·푸드카트·호프집·프랜차이즈 준비 사장님</td></tr>
-            <tr><th>상품 단위</th><td>2kg 1팩, 3팩 묶음(5만 원 이상 무료배송)</td><td>2kg 박스 단위 납품, 샘플 1팩</td></tr>
-            <tr><th>주문 경로</th><td>자사몰(davidfood.co.kr) 결제 또는 제조장 픽업</td><td>채팅·전화 상담 후 사업자 회원 도매가 주문</td></tr>
-            <tr><th>설득 포인트</th><td>가성비, 4~6인분, 10~15분 조리, HACCP</td><td>HACCP 시설, 국내산 소창, 안정적 공급, 창업 컨설팅</td></tr>
-            <tr><th>핵심 지표</th><td>링크 클릭, 주문 전환, 재구매율</td><td>상담 문의 수, 샘플 발송, 첫 납품</td></tr>
+            <tr><th>목표 손님</th><td data-th="Track A · 가정 고객(B2C)">캠핑·가족 모임, 동네 공동구매를 찾는 가정</td><td data-th="Track B · 지역 사업자(B2B)">분식·푸드카트·호프집·프랜차이즈 준비 사장님</td></tr>
+            <tr><th>상품 단위</th><td data-th="Track A · 가정 고객(B2C)">2kg 1팩, 3팩 묶음(5만 원 이상 무료배송)</td><td data-th="Track B · 지역 사업자(B2B)">2kg 박스 단위 납품, 샘플 1팩</td></tr>
+            <tr><th>주문 경로</th><td data-th="Track A · 가정 고객(B2C)">자사몰(davidfood.co.kr) 결제 또는 제조장 픽업</td><td data-th="Track B · 지역 사업자(B2B)">채팅·전화 상담 후 사업자 회원 도매가 주문</td></tr>
+            <tr><th>설득 포인트</th><td data-th="Track A · 가정 고객(B2C)">가성비, 4~6인분, 10~15분 조리, HACCP</td><td data-th="Track B · 지역 사업자(B2B)">HACCP 시설, 국내산 소창, 안정적 공급, 창업 컨설팅</td></tr>
+            <tr><th>핵심 지표</th><td data-th="Track A · 가정 고객(B2C)">링크 클릭, 주문 전환, 재구매율</td><td data-th="Track B · 지역 사업자(B2B)">상담 문의 수, 샘플 발송, 첫 납품</td></tr>
           </tbody>
         </table>
       </div>
@@ -823,13 +836,13 @@
       <h3 class="sub">4.4 첫 네 주 운영 예시</h3>
       <p class="muted" style="margin-top:-4px">두 트랙을 동시에 시작할 때의 기준표입니다. 제조·출고 일정에 맞춰 순서와 횟수를 조정하세요.</p>
       <div class="tw">
-        <table>
+        <table class="stack">
           <thead><tr><th>주차</th><th>Track A · 가정</th><th>Track B · 지역 사업자</th><th>확인할 것</th></tr></thead>
           <tbody>
-            <tr><th>1주</th><td>비즈프로필 인증 완료, 공동구매 예고 소식, 단면·아이스박스 사진 촬영</td><td>자사몰 푸터·통신판매업 신고 상태 점검, 사업자 회원 안내 정리</td><td>프로필 조회수</td></tr>
-            <tr><th>2주</th><td>첫 공동구매 모집과 발송, 단골 쿠폰 배포</td><td>지역 사업자 대상 샘플 안내 소식, 반경 광고 집행</td><td>주문 건수, 상담 수</td></tr>
-            <tr><th>3주</th><td>후기 요청, 재구매 손님을 단골로 전환</td><td>샘플 발송과 납품 상담, 도매가 안내 자료 정리</td><td>재구매율, 샘플 회신</td></tr>
-            <tr><th>4주</th><td>다음 공동구매 일정 확정, 소식 주기 정착</td><td>반응 좋은 소식 재게시, 광고 반경·예산 점검</td><td>단골 수, 매출 비교</td></tr>
+            <tr><th>1주</th><td data-th="Track A · 가정">비즈프로필 인증 완료, 공동구매 예고 소식, 단면·아이스박스 사진 촬영</td><td data-th="Track B · 지역 사업자">자사몰 푸터·통신판매업 신고 상태 점검, 사업자 회원 안내 정리</td><td data-th="확인할 것">프로필 조회수</td></tr>
+            <tr><th>2주</th><td data-th="Track A · 가정">첫 공동구매 모집과 발송, 단골 쿠폰 배포</td><td data-th="Track B · 지역 사업자">지역 사업자 대상 샘플 안내 소식, 반경 광고 집행</td><td data-th="확인할 것">주문 건수, 상담 수</td></tr>
+            <tr><th>3주</th><td data-th="Track A · 가정">후기 요청, 재구매 손님을 단골로 전환</td><td data-th="Track B · 지역 사업자">샘플 발송과 납품 상담, 도매가 안내 자료 정리</td><td data-th="확인할 것">재구매율, 샘플 회신</td></tr>
+            <tr><th>4주</th><td data-th="Track A · 가정">다음 공동구매 일정 확정, 소식 주기 정착</td><td data-th="Track B · 지역 사업자">반응 좋은 소식 재게시, 광고 반경·예산 점검</td><td data-th="확인할 것">단골 수, 매출 비교</td></tr>
           </tbody>
         </table>
       </div>
@@ -840,14 +853,14 @@
       <h3 class="sub">4.5 2kg 팩 기준 수수료·배송 계산</h3>
       <p>할인 폭을 정하려면 실제로 남는 금액을 먼저 계산해 두어야 합니다. 아래는 자사몰 가격을 기준으로 한 계산 예시입니다.</p>
       <div class="tw">
-        <table>
+        <table class="stack">
           <thead><tr><th>항목</th><th>금액(계산 예시)</th><th>비고</th></tr></thead>
           <tbody>
-            <tr><th>판매가 (고기칼순대)</th><td>19,800원</td><td>2kg 냉동 1팩</td></tr>
-            <tr><th>당근 상품 판매 수수료</th><td>− 653원</td><td>3.3% 부가세 포함, 앱 결제 시</td></tr>
-            <tr><th>정산 금액</th><td><b>19,147원</b></td><td>자사몰 결제 시 수수료 없음</td></tr>
-            <tr><th>배송비 (1팩)</th><td>+ 4,500원</td><td>5만 원 이상 무료</td></tr>
-            <tr><th>3팩 공동구매</th><td>59,400원</td><td>배송비 0원, 팩당 19,800원</td></tr>
+            <tr><th>판매가 (고기칼순대)</th><td data-th="금액(계산 예시)">19,800원</td><td data-th="비고">2kg 냉동 1팩</td></tr>
+            <tr><th>당근 상품 판매 수수료</th><td data-th="금액(계산 예시)">− 653원</td><td data-th="비고">3.3% 부가세 포함, 앱 결제 시</td></tr>
+            <tr><th>정산 금액</th><td data-th="금액(계산 예시)"><b>19,147원</b></td><td data-th="비고">자사몰 결제 시 수수료 없음</td></tr>
+            <tr><th>배송비 (1팩)</th><td data-th="금액(계산 예시)">+ 4,500원</td><td data-th="비고">5만 원 이상 무료</td></tr>
+            <tr><th>3팩 공동구매</th><td data-th="금액(계산 예시)">59,400원</td><td data-th="비고">배송비 0원, 팩당 19,800원</td></tr>
           </tbody>
         </table>
       </div>
@@ -871,16 +884,16 @@
 
       <h3 class="sub">5.1 사진 — 직접 찍은 실물이 이깁니다</h3>
       <div class="tw">
-        <table>
+        <table class="stack">
           <thead><tr><th>이렇게 찍으세요</th><th>이렇게는 피하세요</th></tr></thead>
           <tbody>
             <tr>
-              <td>스마트폰으로 직접 찍은 순대 단면, 아이스박스 개봉 장면, 실제 포장 구성. HACCP 시설 사진은 신뢰를 더하는 소재입니다.</td>
-              <td>전단지형 합성 이미지, 스튜디오 보정 컷. 당근 이웃은 직접 찍은 사진에 익숙해 있어, 인위적인 사진은 광고로 인식하고 넘깁니다.</td>
+              <td data-th="이렇게 찍으세요">스마트폰으로 직접 찍은 순대 단면, 아이스박스 개봉 장면, 실제 포장 구성. HACCP 시설 사진은 신뢰를 더하는 소재입니다.</td>
+              <td data-th="이렇게는 피하세요">전단지형 합성 이미지, 스튜디오 보정 컷. 당근 이웃은 직접 찍은 사진에 익숙해 있어, 인위적인 사진은 광고로 인식하고 넘깁니다.</td>
             </tr>
             <tr>
-              <td>상품 판매에 올리는 대표 이미지는 보정 없는 실제 사진을 권장하며, 1080×1080px 정사각형, 상품이 중앙에 오도록 촬영합니다.</td>
-              <td>너무 어둡거나 흔들린 사진, 여러 제품을 한 컷에 몰아넣어 무엇을 파는지 보이지 않는 사진.</td>
+              <td data-th="이렇게 찍으세요">상품 판매에 올리는 대표 이미지는 보정 없는 실제 사진을 권장하며, 1080×1080px 정사각형, 상품이 중앙에 오도록 촬영합니다.</td>
+              <td data-th="이렇게는 피하세요">너무 어둡거나 흔들린 사진, 여러 제품을 한 컷에 몰아넣어 무엇을 파는지 보이지 않는 사진.</td>
             </tr>
           </tbody>
         </table>
@@ -888,13 +901,13 @@
 
       <h3 class="sub">5.2 제목 — 혜택을 앞에, 숫자로</h3>
       <div class="tw">
-        <table>
+        <table class="stack">
           <thead><tr><th>유형</th><th>신의한순대에 맞춘 제목 예시</th></tr></thead>
           <tbody>
-            <tr><th>가성비·수량</th><td>캠핑 가서 순대 2kg, 19,800원 (4~6인분)</td></tr>
-            <tr><th>공동구매</th><td>동네 3명 모이면 순대 2kg 배송비 0원</td></tr>
-            <tr><th>한정·신제품</th><td>막창순대 2kg 25,800원, 이번 주만</td></tr>
-            <tr><th>B2B</th><td>분식·푸드카트 사장님, 순대 2kg 샘플 드셔보세요</td></tr>
+            <tr><th>가성비·수량</th><td data-th="신의한순대에 맞춘 제목 예시">캠핑 가서 순대 2kg, 19,800원 (4~6인분)</td></tr>
+            <tr><th>공동구매</th><td data-th="신의한순대에 맞춘 제목 예시">동네 3명 모이면 순대 2kg 배송비 0원</td></tr>
+            <tr><th>한정·신제품</th><td data-th="신의한순대에 맞춘 제목 예시">막창순대 2kg 25,800원, 이번 주만</td></tr>
+            <tr><th>B2B</th><td data-th="신의한순대에 맞춘 제목 예시">분식·푸드카트 사장님, 순대 2kg 샘플 드셔보세요</td></tr>
           </tbody>
         </table>
       </div>
@@ -904,12 +917,12 @@
 
       <h3 class="sub">5.3 영상(당근 스토리) — 5~60초, 세 컷이면 충분합니다</h3>
       <div class="tw">
-        <table>
+        <table class="stack">
           <thead><tr><th>컷</th><th>길이</th><th>담을 장면</th></tr></thead>
           <tbody>
-            <tr><th>1</th><td>0~10초</td><td>찜기에서 김이 오르는 장면, 순대가 올라가는 모습. 소리를 살려 '지글' 소리와 김을 그대로 담습니다.</td></tr>
-            <tr><th>2</th><td>10~30초</td><td>칼로 자르는 단면 클로즈업. 사리와 소창이 보이게, 접시에 담아 김 오르는 상태로.</td></tr>
-            <tr><th>3</th><td>30~60초</td><td>해동과 조리(찜 10~15분, 끓는 물 10~15분), 냉동 보관 요령, 주문 안내. 자막으로 마무리 문장을 넣습니다.</td></tr>
+            <tr><th>1</th><td data-th="길이">0~10초</td><td data-th="담을 장면">찜기에서 김이 오르는 장면, 순대가 올라가는 모습. 소리를 살려 '지글' 소리와 김을 그대로 담습니다.</td></tr>
+            <tr><th>2</th><td data-th="길이">10~30초</td><td data-th="담을 장면">칼로 자르는 단면 클로즈업. 사리와 소창이 보이게, 접시에 담아 김 오르는 상태로.</td></tr>
+            <tr><th>3</th><td data-th="길이">30~60초</td><td data-th="담을 장면">해동과 조리(찜 10~15분, 끓는 물 10~15분), 냉동 보관 요령, 주문 안내. 자막으로 마무리 문장을 넣습니다.</td></tr>
           </tbody>
         </table>
       </div>
@@ -923,16 +936,16 @@
 
       <h3 class="sub">5.5 소식 1건 구성 템플릿</h3>
       <div class="tw">
-        <table>
+        <table class="stack">
           <thead><tr><th>항목</th><th>담을 내용</th></tr></thead>
           <tbody>
-            <tr><th>제목</th><td>혜택 + 기간. 예: 동네 3명 모이면 순대 2kg 배송비 0원 (이번 주 금~일)</td></tr>
-            <tr><th>첫 문장</th><td>누구를 위한 순대인지 한 줄. 예: 청도 HACCP 시설에서 만든 2kg 순대입니다. 한 팩이면 4~6명이 먹습니다.</td></tr>
-            <tr><th>사진</th><td>단면, 아이스박스 개봉, 조리 장면 3장 이상. 첫 장이 가장 먹음직스러운 컷.</td></tr>
-            <tr><th>본문</th><td>가격·중량·배송비 조건·보관 방법·주문 방법을 짧게. 스크롤 없이 다 읽히는 길이로.</td></tr>
-            <tr><th>요청 문장</th><td>예: 덧글이나 당근 채팅으로 '공동구매' 남겨주세요. 몇 팩인지 적어주시면 배송 일정을 알려드립니다.</td></tr>
-            <tr><th>단골 쿠폰</th><td>단골 전용 다음 팩 할인 또는 사리 추가 쿠폰을 첨부해 단골 맺기를 유도.</td></tr>
-            <tr><th>링크</th><td>자사몰 구매 페이지(davidfood.co.kr). 푸터에 통신판매업 신고번호가 있는지 확인.</td></tr>
+            <tr><th>제목</th><td data-th="담을 내용">혜택 + 기간. 예: 동네 3명 모이면 순대 2kg 배송비 0원 (이번 주 금~일)</td></tr>
+            <tr><th>첫 문장</th><td data-th="담을 내용">누구를 위한 순대인지 한 줄. 예: 청도 HACCP 시설에서 만든 2kg 순대입니다. 한 팩이면 4~6명이 먹습니다.</td></tr>
+            <tr><th>사진</th><td data-th="담을 내용">단면, 아이스박스 개봉, 조리 장면 3장 이상. 첫 장이 가장 먹음직스러운 컷.</td></tr>
+            <tr><th>본문</th><td data-th="담을 내용">가격·중량·배송비 조건·보관 방법·주문 방법을 짧게. 스크롤 없이 다 읽히는 길이로.</td></tr>
+            <tr><th>요청 문장</th><td data-th="담을 내용">예: 덧글이나 당근 채팅으로 '공동구매' 남겨주세요. 몇 팩인지 적어주시면 배송 일정을 알려드립니다.</td></tr>
+            <tr><th>단골 쿠폰</th><td data-th="담을 내용">단골 전용 다음 팩 할인 또는 사리 추가 쿠폰을 첨부해 단골 맺기를 유도.</td></tr>
+            <tr><th>링크</th><td data-th="담을 내용">자사몰 구매 페이지(davidfood.co.kr). 푸터에 통신판매업 신고번호가 있는지 확인.</td></tr>
           </tbody>
         </table>
       </div>
@@ -955,14 +968,14 @@
 
       <h3 class="sub">5.7 올리기 전 마지막 점검 다섯 가지</h3>
       <div class="tw">
-        <table>
+        <table class="stack">
           <thead><tr><th>#</th><th>점검 항목</th></tr></thead>
           <tbody>
-            <tr><th>1</th><td>첫 사진이 순대 단면이나 조리 장면인가? (전단지·합성 이미지가 아닌가)</td></tr>
-            <tr><th>2</th><td>제목 앞부분에 혜택과 기간이 숫자로 들어갔는가?</td></tr>
-            <tr><th>3</th><td>가격·배송비·중량이 자사몰과 같은가? (다르면 표시·광고법 문제)</td></tr>
-            <tr><th>4</th><td>단골 전용 쿠폰이 첨부됐는가?</td></tr>
-            <tr><th>5</th><td>자사몰 링크를 걸었다면 푸터에 통신판매업 신고번호가 있는가?</td></tr>
+            <tr><th>1</th><td data-th="점검 항목">첫 사진이 순대 단면이나 조리 장면인가? (전단지·합성 이미지가 아닌가)</td></tr>
+            <tr><th>2</th><td data-th="점검 항목">제목 앞부분에 혜택과 기간이 숫자로 들어갔는가?</td></tr>
+            <tr><th>3</th><td data-th="점검 항목">가격·배송비·중량이 자사몰과 같은가? (다르면 표시·광고법 문제)</td></tr>
+            <tr><th>4</th><td data-th="점검 항목">단골 전용 쿠폰이 첨부됐는가?</td></tr>
+            <tr><th>5</th><td data-th="점검 항목">자사몰 링크를 걸었다면 푸터에 통신판매업 신고번호가 있는가?</td></tr>
           </tbody>
         </table>
       </div>
@@ -1069,16 +1082,16 @@
 
       <h3 class="sub">7.1 인용 자료</h3>
       <div class="tw">
-        <table>
+        <table class="stack">
           <thead><tr><th>자료</th><th>확인한 내용</th><th>출처·기준일</th></tr></thead>
           <tbody>
-            <tr><th>신의한순대<br>공식몰</th><td>제품 4종 가격·중량·원재료·배송비·조리법, HACCP·연혁·B2B 안내, 회사정보</td><td>davidfood.co.kr<br>2026. 12. 10 확인</td></tr>
-            <tr><th>전자신문</th><td>비즈프로필 누적 단골 1,000만 명, 누적 비즈프로필 300만 개 이상 (2026. 06. 04 보도)</td><td>etnews.com/20260604000281</td></tr>
-            <tr><th>아시아경제</th><td>당근 스토리 전국 검색·댓글 확대, 출범 1년여 만에 업로드 60배·시청 24배</td><td>asiae.co.kr/article/<br>2025021118233822551</td></tr>
-            <tr><th>당근 비즈니스<br>업종별 세부 가이드</th><td>식품·쇼핑 업종 필수 서류·표기, 개인 가공식품 판매 광고 불가 사례</td><td>businessdaang.gitbook.io<br>/business.daangn/ads-lite/<br>policy/industry</td></tr>
-            <tr><th>당근 비즈니스<br>업종별 필수 서류</th><td>식품 관련 업종 영업신고증·사업자등록증, 축산물판매업신고증 제출</td><td>businessdaang.gitbook.io<br>/ads-lite/policy/industry/docs</td></tr>
-            <tr><th>당근 비즈니스<br>상품 판매</th><td>이용 업종, 수수료 3.3%(부가세 포함), 구매 확정 후 영업일 3일 정산, 홈 피드·검색 노출</td><td>businessdaang.gitbook.io<br>/profile/tools/store</td></tr>
-            <tr><th>당근 비즈스쿨</th><td>제목·사진·예산·단골 운영 노하우 (하루 1만 원 장기 집행)</td><td>bizschool.daangn.com<br>/category-food</td></tr>
+            <tr><th>신의한순대<br>공식몰</th><td data-th="확인한 내용">제품 4종 가격·중량·원재료·배송비·조리법, HACCP·연혁·B2B 안내, 회사정보</td><td data-th="출처·기준일">davidfood.co.kr<br>2026. 12. 10 확인</td></tr>
+            <tr><th>전자신문</th><td data-th="확인한 내용">비즈프로필 누적 단골 1,000만 명, 누적 비즈프로필 300만 개 이상 (2026. 06. 04 보도)</td><td data-th="출처·기준일">etnews.com/20260604000281</td></tr>
+            <tr><th>아시아경제</th><td data-th="확인한 내용">당근 스토리 전국 검색·댓글 확대, 출범 1년여 만에 업로드 60배·시청 24배</td><td data-th="출처·기준일">asiae.co.kr/article/<br>2025021118233822551</td></tr>
+            <tr><th>당근 비즈니스<br>업종별 세부 가이드</th><td data-th="확인한 내용">식품·쇼핑 업종 필수 서류·표기, 개인 가공식품 판매 광고 불가 사례</td><td data-th="출처·기준일">businessdaang.gitbook.io<br>/business.daangn/ads-lite/<br>policy/industry</td></tr>
+            <tr><th>당근 비즈니스<br>업종별 필수 서류</th><td data-th="확인한 내용">식품 관련 업종 영업신고증·사업자등록증, 축산물판매업신고증 제출</td><td data-th="출처·기준일">businessdaang.gitbook.io<br>/ads-lite/policy/industry/docs</td></tr>
+            <tr><th>당근 비즈니스<br>상품 판매</th><td data-th="확인한 내용">이용 업종, 수수료 3.3%(부가세 포함), 구매 확정 후 영업일 3일 정산, 홈 피드·검색 노출</td><td data-th="출처·기준일">businessdaang.gitbook.io<br>/profile/tools/store</td></tr>
+            <tr><th>당근 비즈스쿨</th><td data-th="확인한 내용">제목·사진·예산·단골 운영 노하우 (하루 1만 원 장기 집행)</td><td data-th="출처·기준일">bizschool.daangn.com<br>/category-food</td></tr>
           </tbody>
         </table>
       </div>
