@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>트레이딩노트 텔레그램 차트·타점 전편 정리</title>
+<style>
+  :root{
+    --bg:#0f1115; --card:#ffffff; --ink:#191c22; --ink2:#4c5361; --ink3:#7c8494;
+    --line:#e6e8ee; --accent:#1f6feb; --red:#d9425b; --green:#12876a; --amber:#b46b00;
+    --chip:#f1f4f9;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:#eef1f6; color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+    -webkit-text-size-adjust:100%; line-height:1.62; font-size:16px;
+    overflow-x:hidden;
+  }
+  .wrap{max-width:520px;margin:0 auto;padding:0 0 56px}
+  header{
+    background:linear-gradient(160deg,#12161d 0%,#1b2230 55%,#232c3d 100%);
+    color:#fff;padding:26px 18px 22px;
+  }
+  header .kicker{font-size:12px;letter-spacing:.14em;color:#7fa6e8;font-weight:700}
+  header h1{margin:8px 0 10px;font-size:22px;line-height:1.34;letter-spacing:-.02em}
+  header p{margin:0;font-size:13.5px;color:#b8c2d4}
+  header .meta{margin-top:14px;display:flex;flex-wrap:wrap;gap:6px}
+  header .meta span{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:4px 10px;font-size:11.5px;color:#d7dfee}
+  nav.toc{background:#fff;border-bottom:1px solid var(--line);padding:12px 14px;display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  nav.toc a{flex:0 0 auto;text-decoration:none;color:#2a3242;background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:13px;font-weight:600}
+  section{padding:22px 14px 4px}
+  h2{font-size:18.5px;margin:0 0 4px;letter-spacing:-.02em}
+  h2 .num{display:inline-block;width:24px;height:24px;line-height:24px;text-align:center;background:var(--accent);color:#fff;border-radius:8px;font-size:13px;margin-right:8px;vertical-align:2px}
+  .lead{color:var(--ink2);font-size:14px;margin:6px 0 14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:0 0 14px;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+  .card h3{margin:0 0 8px;font-size:16px;letter-spacing:-.01em}
+  .card h3 small{font-weight:600;color:var(--ink3);font-size:12px;margin-left:6px}
+  .card p{margin:0 0 10px;font-size:14.5px;color:var(--ink2)}
+  .card p:last-child{margin-bottom:0}
+  .card ul{margin:0;padding-left:18px;font-size:14.5px;color:var(--ink2)}
+  .card li{margin:5px 0}
+  b,strong{color:var(--ink)}
+  .hl{background:#fff3cd;border-radius:4px;padding:0 3px;font-weight:700;color:#5b4200}
+  .tag{display:inline-block;font-size:11.5px;font-weight:700;border-radius:6px;padding:2px 7px;margin:0 4px 4px 0}
+  .t-short{background:#fdecef;color:#b3243c}
+  .t-long{background:#e8f6f1;color:#0c6b54}
+  .t-neut{background:#eef1f6;color:#465063}
+  .t-sys{background:#eaf0fd;color:#1c4fb8}
+  .kv{display:grid;grid-template-columns:74px 1fr;gap:4px 10px;font-size:14px;margin:10px 0 0}
+  .kv dt{color:var(--ink3);font-weight:700;font-size:12.5px;padding-top:2px}
+  .kv dd{margin:0;color:var(--ink2)}
+  figure{margin:12px -4px 4px;padding:0}
+  figure img{width:100%;height:auto;display:block;border-radius:12px;border:1px solid var(--line);background:#f6f7fa}
+  figcaption{font-size:12px;color:var(--ink3);margin-top:7px;padding:0 2px;line-height:1.5}
+  .chartnote{background:#fbfcfe;border:1px dashed #cfd7e6;border-radius:12px;padding:12px;margin:12px 0 0;font-size:13.5px;color:#2c3546}
+  .chartnote .lbl{display:block;font-size:11.5px;font-weight:800;color:var(--accent);letter-spacing:.04em;margin-bottom:6px}
+  .chartnote em{font-style:normal;color:#8a5a00;font-weight:700}
+  .body-note{font-size:13.5px;color:#3d4658;margin-top:10px}
+  .body-note .lbl{display:block;font-size:11.5px;font-weight:800;color:#5b6478;letter-spacing:.04em;margin-bottom:4px}
+  .row{border-top:1px solid var(--line);padding:11px 0;font-size:14px}
+  .row:first-of-type{border-top:0;padding-top:0}
+  .row .d{font-weight:800;font-size:13.5px;color:#1b2230}
+  .row .d span{font-weight:600;color:var(--ink3);font-size:12px;margin-left:6px}
+  .row .x{color:var(--ink2);margin-top:2px}
+  .row .x b{font-weight:700}
+  .steps{counter-reset:s;margin:0;padding:0;list-style:none}
+  .steps li{counter-increment:s;position:relative;padding:0 0 10px 32px;font-size:14.3px;color:var(--ink2)}
+  .steps li:before{content:counter(s);position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:50%;background:#eaf0fd;color:#1c4fb8;font-weight:800;font-size:12px;text-align:center;line-height:22px}
+  .linklist{margin:0;padding:0;list-style:none;font-size:13.5px}
+  .linklist li{padding:9px 0;border-top:1px solid var(--line);word-break:break-all}
+  .linklist li:first-child{border-top:0;padding-top:0}
+  .linklist a{color:var(--accent);text-decoration:none}
+  .linklist .t{display:block;font-weight:700;color:var(--ink);font-size:13.5px;margin-bottom:1px}
+  .warn{background:#fff8e6;border:1px solid #f2dfae;border-radius:12px;padding:12px 14px;font-size:13px;color:#5d4a13}
+  footer{padding:24px 18px 0;font-size:12px;color:#7d8595;line-height:1.6}
+  footer a{color:#5b6478}
+  @media (max-width:360px){
+    body{font-size:15.5px}
+    header h1{font-size:20px}
+    .kv{grid-template-columns:66px 1fr}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">TRADINGNOTE · TELEGRAM ARCHIVE</div>
+  <h1>트레이딩노트 텔레그램<br>차트·타점 전편 정리</h1>
+  <p>채널 「트레이딩노트 - 전략&amp;인디케이터&amp;시스템트레이딩 정보 공유」의 2026-09-17 ~ 12-16 전체 게시글 27건과 차트 이미지 19장을 날짜별로 정리했습니다.</p>
+  <div class="meta">
+    <span>전체 27개 글</span>
+    <span>차트·첨부 19장</span>
+    <span>최초 글 2026-09-17</span>
+    <span>구독자 1,121명</span>
+  </div>
+</header>
+
+<nav class="toc">
+  <a href="#core">① 핵심 개념·원칙</a>
+  <a href="#levels">② 타점·무효 한눈에</a>
+  <a href="#archive">③ 날짜별 아카이브</a>
+  <a href="#notice">④ 채널 공지</a>
+</nav>
+
+<section id="core">
+  <h2><span class="num">1</span>핵심 개념·매매 원칙</h2>
+  <p class="lead">채널 전체에서 반복되는 뼈대만 뽑았습니다. 차트 위 메모도 전부 이 틀 안에서 읽힙니다.</p>
+
+  <div class="card">
+    <h3>유동성 스윕 <small>Liquidity Sweep</small></h3>
+    <p>고점 위·저점 아래에 쌓인 스톱(유동성)을 <b>한 번 걷어내는 움직임</b>을 먼저 기다립니다. 스윕이 나온 뒤에야 "그 자리가 진입 자리"가 됩니다.</p>
+    <ul>
+      <li>12/16 차트: <span class="hl">"유동성 스윕은 후, 해당 유동성이 블리고 하방 MSS or ChoCH 확인 시 short 타점"</span></li>
+      <li>12/11 차트: "해당 구간 스윕에 진다면" → 상단 레벨을 찍고 내려오는 자리를 표시</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>MSS / CHoCH <small>구조 전환 확인</small></h3>
+    <p>스윕만으로 들어가지 않고, 하위 구조가 <b>꺾이는 것(MSS·CHoCH)</b>을 확인한 뒤 진입합니다. 12/16 차트가 이 순서를 그대로 적어 둡니다: <b>스윕 → 구조 꺾임 확인 → 진입</b>.</p>
+    <ul>
+      <li>12/16: 스윕 후 <b>하방 MSS or ChoCH</b> 확인 시 숏 타점</li>
+      <li>12/11: <b>CHoCH 확인 시 눌림에 long</b> 관점 가능</li>
+      <li>10/26 영상: "구조 전환에도 급이 있다" — 같은 룰로 두 번 들어가도 결과가 갈리는 이유</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>세션 시간 <small>런던·뉴욕</small></h3>
+    <p>11/26 글에서 채널이 직접 못 박은 값입니다. <b>서머타임이 아닐 때(현재)</b> 기준:</p>
+    <ul>
+      <li>런던 세션 개장 <b>한국시간 17:00</b></li>
+      <li>뉴욕 세션 개장 <b>한국시간 23:30</b></li>
+      <li>12/14 글: "미장 오픈 전후에 <b>런던 자리 스윕</b>하는지 체크" — 진입 판단의 첫 체크포인트</li>
+      <li>12/11: CPI·FOMC 같은 지표 발표일에는 발표 전후 변동성부터 확인</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>횡보 vs 추세 <small>로직 스위치</small></h3>
+    <p>시스템(EA) 운용의 핵심은 <b>언제 켜고 언제 끄는지</b>입니다. 12/9 글은 "같은 시스템을 쓰는데도 결과가 사람마다 다르고, 차이는 설정값보다 운용에서 나온다"고 정리합니다.</p>
+    <ul>
+      <li>추세가 강할 때 → <b>추세 로직</b></li>
+      <li>횡보가 강할 때 → <b>횡보 로직</b> (11/18 "횡보성으로 발라벅는 구간")</li>
+      <li>전쟁·금리·달러인덱스 급변처럼 펀더멘탈 리스크가 크면 <b>off</b> (10/8)</li>
+      <li>스터디방은 <b>횡보 시스템 + 새 추세 시스템 2개</b>를 장에 맞춰 대응 (12/14)</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>무효화·패스 원칙 <small>이게 진짜 규칙</small></h3>
+    <p>이 채널의 시나리오는 대부분 <b>"안 오면 안 한다"</b>로 끝납니다. 진입보다 패스 조건이 더 자주 적혀 있습니다.</p>
+    <ul>
+      <li>"숏 자리 오면 진입, <b>안 오면 패스</b>하는 마인드" (11/2)</li>
+      <li>"위 시나리오 흐름 안 나오면 <b>패스</b>" (10/14)</li>
+      <li>"지지라인 <b>안쪽이면 pass</b>" (10/26)</li>
+      <li>"오늘은 <b>매매 X</b>, 흐름만" (11/26) · "수동 매매는 <b>쉬어가는 타임</b>" (11/18)</li>
+      <li>"저점에서 따라 들어가는 숏은 <b>조심</b>" (12/16) · "숏은 <b>1/2 비중으로만 짧게</b>" (11/26)</li>
+      <li>"숏으로 짧게 잦은 손절 맞되, <b>손익비를 넉넉하게</b>" (11/23)</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>펀더멘탈 체크리스트 <small>차트보다 먼저</small></h3>
+    <ul>
+      <li><b>달러(DXY)</b> — 강달러면 위험자산 숏 우세 (9/28, 10/8, 10/14)</li>
+      <li><b>미 국채금리</b> — 9/28 당시 10년물 5.17%, 추가 인상 기대</li>
+      <li><b>FOMC·CPI·PPI</b> — 발표 전에는 변동성 낮음, 발표 후 방향</li>
+      <li><b>유가</b> — 브렌트 상승 → 인플레 재점화 → 긴축 (9/28, 10/26)</li>
+      <li><b>수급 재료</b> — 바이낸스 해킹(11/2), 엔비디아 젠슨황 복귀(11/23), ETF 자금(12/16)</li>
+    </ul>
+  </div>
+</section>
+
+<section id="levels">
+  <h2><span class="num">2</span>진입 타점·무효화 기준 한눈에</h2>
+  <p class="lead">차트에서 읽은 자리와 레벨을 날짜순으로 압축했습니다. 레벨은 차트 축에 적힌 값 기준입니다.</p>
+  <div class="card">
+    <div class="row">
+      <div class="d">09/28 <span>BTCUSD 15m · 숏 우세</span></div>
+      <div class="x">하락 채널 안의 <b>상단 공급 박스</b>에서 짧게 숏 / 박스 하단 매수는 <b>짧은 익절</b>만. "buy는 낮은 팟, 짧은 익절 혹은 트레이딩 X · short 우세"</div>
+    </div>
+    <div class="row">
+      <div class="d">10/08 <span>BTC 1h · 롱 관점</span></div>
+      <div class="x">급락 후 <b>하락이 멈춘 자리에서 셋업이 나오면 진입</b>. "펀더멘탈 특이사항 X · USD 강달러 · 미국 금리 지속 상승 · 하락에서 해당 셋업 나왔을 때 진입해볼만한 구간"</div>
+    </div>
+    <div class="row">
+      <div class="d">10/14 <span>BTCUSD 15m · 롱 유지</span></div>
+      <div class="x">상단 82,700~83,600 <b>공급</b> / 하단 81,500~82,200 <b>수요</b>. 두 시나리오 중 반등이 나오는 쪽만. "DXY 꺾인 근처 주목 · BTCUSD 롱 관점 유지"</div>
+    </div>
+    <div class="row">
+      <div class="d">10/19 <span>BTCUSD 1h · 지지 확인 롱</span></div>
+      <div class="x">레인지 하단 지지 확인 후 롱. "10월 FOMC까지 펀더멘탈적으로 큰 상승·하락 이슈 없음 · <b>레인지 트레이딩</b>이 좋아 보임"</div>
+    </div>
+    <div class="row">
+      <div class="d">10/26 <span>BTC 1h · 숏 우선</span></div>
+      <div class="x">82,800~83,400 <b>숏 구간</b>까지 반등하면 숏 / 하단 지지라인에서 흐름 모이면 롱, <b>라인 안쪽이면 pass</b></div>
+    </div>
+    <div class="row">
+      <div class="d">11/02 <span>BTC 15m · 숏만</span></div>
+      <div class="x">파란 <b>공급 박스 리테스트 후 하락</b> 시나리오. 박스까지 안 올라오면 관망. "숏 자리 오면 진입, 안 오면 패스"</div>
+    </div>
+    <div class="row">
+      <div class="d">11/09 <span>BTC 15m · 숏 우세</span></div>
+      <div class="x">상단 76,400~76,700 / 하단 75,400~75,700 <b>두 개의 공급 박스</b>. "펀더멘탈 숏 우세 · 기술적 반등도 숏 우세 · 75,000 위로 정착 시 흐름 달라 볼 것"</div>
+    </div>
+    <div class="row">
+      <div class="d">11/18 <span>BTC 1h · 관망</span></div>
+      <div class="x">레인지 박스 안에서 <b>FOMC 의사록 대기</b>. "중요 지지라인에 걸쳐 있음 · 팔 만큼 팔았고 살 이유도 없음 · <b>수동 매매는 쉬어가는 타임</b>"</div>
+    </div>
+    <div class="row">
+      <div class="d">11/23 <span>BTC 1h · 숏 길게</span></div>
+      <div class="x">62,000~63,700 <b>상단 공급</b> / 60,300~61,000 중간 / 57,300~58,500 <b>하단 수요</b>. 중간 박스까지 눌림 후 상단 재터치 또는 하단 박스까지 하락 두 갈래</div>
+    </div>
+    <div class="row">
+      <div class="d">11/26 <span>BTC 1h · 매매 X</span></div>
+      <div class="x">81,500~82,000 숏 자리는 <b>1/2 비중으로만 짧게</b> / 80,000~80,700 롱은 <b>구간에 오면</b> 보고, 안 오면 보지 않음. "오늘은 매매 X, 흐름만"</div>
+    </div>
+    <div class="row">
+      <div class="d">12/05 <span>BTCUSDT 1주 · 현물 매집</span></div>
+      <div class="x">주봉 41,000~45,000 <b>수요 박스</b> = 1차 매집 구간. 박스 안에서 반등 시 75,000까지, 이탈 시 더 아래</div>
+    </div>
+    <div class="row">
+      <div class="d">12/11 <span>BTC 15m · 롱 관점</span></div>
+      <div class="x">83,500~84,300 <b>수요 박스</b>에서 <b>CHoCH 확인 시 눌림 long</b>. 상단 87,300 스윕 여부가 먼저. "long은 짧게, short 구간 오면 short을 길게"</div>
+    </div>
+    <div class="row">
+      <div class="d">12/14 <span>BTC 15m · 구조 전환 롱</span></div>
+      <div class="x">45,100~45,600 / 44,300~45,200 <b>두 수요 박스</b>. "미장 오픈 전후 <b>런던 자리 스윕</b> 체크 · 롱은 해당 구간에서 <b>구조 변환</b> 나오면"</div>
+    </div>
+    <div class="row">
+      <div class="d">12/16 <span>BTC 15m · 숏 타점</span></div>
+      <div class="x">45,000~45,300 <b>공급 박스</b>. "유동성 스윕 후 하방 MSS/ChoCH 확인 시 short · 밀리며 먼저 눌린다면 short 관점 X · 저점 추격 숏 조심"</div>
+    </div>
+  </div>
+</section>
+
+<section id="archive">
+  <h2><span class="num">3</span>날짜별 차트 시나리오 아카이브</h2>
+  <p class="lead">실제 게시 순서대로입니다. 차트 위에 적힌 글씨를 그대로 옮기고, 본문 요지를 함께 붙였습니다.</p>
+
+  <!-- 09/28 -->
+  <div class="card">
+    <h3>09/28 16:32 <small>BTCUSD 15분봉</small></h3>
+    <p><span class="tag t-short">숏 우세</span><span class="tag t-neut">짧게</span></p>
+    <figure>
+      <img src="img/01_0928_btcusd_15m.jpg" alt="2026-09-28 BTCUSD 15분봉 시나리오 차트" loading="lazy">
+      <figcaption>트레이딩노트 텔레그램 9/28 게시 차트 (원본 1280×756)</figcaption>
+    </figure>
+    <div class="chartnote"><span class="lbl">차트 위 메모</span>
+      "buy는 낮은 팟(자리), <em>짧은 익절</em> / 혹은 트레이딩 X / <em>short 우세</em>" — 하락 채널이 이어지는 구간에서 상단 박스는 숏, 하단 박스는 짧은 반등만.
+    </div>
+    <div class="body-note"><span class="lbl">본문 핵심</span>
+      미 달러 강세로 시장 전반이 밀림. 미 10년물 5.17%, FOMC 금리인상 + 10월 추가 인상 가능성 확대. 브렌트 106달러로 유가 상승 → 인플레 재점화 → 추가 인상 기대. <b>숏도 짧게</b>, 펀더멘탈은 유가 위주로 볼 것.
+    </div>
+  </div>
+
+  <!-- 10/06 -->
+  <div class="card">
+    <h3>10/06 19:05 <small>시스템 데이터 첨부</small></h3>
+    <p><span class="tag t-sys">EA 성과</span></p>
+    <figure>
+      <img src="img/02_1006_ea_trade_history.jpg" alt="2026-10-06 note_gann 월간 매매 내역 첨부" loading="lazy">
+      <figcaption>10/6 첨부 — XAUUSD 매매 내역, 수익 합계 83,945.15 (원본 628×1279)</figcaption>
+    </figure>
+    <div class="body-note"><span class="lbl">본문 핵심</span>
+      유튜브 영상 업로드 + "시스템은 연휴 전까지 <b>note_gann 월간 +83,945$</b>로 마감, 데이터 공유 곧 정리해 업로드". 수동 매매는 거의 안 하고, 비트는 <b>92,000을 갈지, 간다면 꺾이는지</b> 볼 것.
+    </div>
+  </div>
+
+  <!-- 10/08 -->
+  <div class="card">
+    <h3>10/08 16:16 <small>비트 1시간봉</small></h3>
+    <p><span class="tag t-long">롱 관점</span><span class="tag t-sys">RW EA +36%</span></p>
+    <figure>
+      <img src="img/03_1008_btcusd_1h.jpg" alt="2026-10-08 비트 1시간봉 시나리오 차트" loading="lazy">
+      <figcaption>10/8 게시 차트 — 급락 후 반등 시나리오 (696×441 캡처)</figcaption>
+    </figure>
+    <div class="chartnote"><span class="lbl">차트 위 메모</span>
+      "펀더멘탈 특이사항 X / <em>USD 강달러</em> / 미국 금리 지속 상승 / <em>하락에서 해당 셋업 나왔을 때 진입해볼만한 구간</em>"
+    </div>
+    <figure>
+      <img src="img/04_1008_mt5_header.jpg" alt="2026-10-08 첨부 — MT5 계좌 정보 일부" loading="lazy">
+      <figcaption>같이 올라온 첨부 — MT5 계좌 화면 일부(잔고 10,000 · 신용평가 0.00)</figcaption>
+    </figure>
+    <div class="body-note"><span class="lbl">본문 핵심</span>
+      해당 셋업이 나오면 long. USD 강달러로 위험자산엔 불리하지만 시장이 이미 소화하고 수급이 들어오는 흐름. 24시간 구동 완전자동 <b>RW EA 순항(+36%)</b>, 전쟁·금리·달러인덱스 급변에는 off 대응.
+    </div>
+  </div>
+
+  <!-- 10/14 -->
+  <div class="card">
+    <h3>10/14 16:07 <small>BTCUSD 15분봉</small></h3>
+    <p><span class="tag t-long">롱 유지</span><span class="tag t-neut">2개 시나리오</span></p>
+    <figure>
+      <img src="img/05_1014_btcusd_15m.jpg" alt="2026-10-14 BTCUSD 15분봉 시나리오 차트" loading="lazy">
+      <figcaption>10/14 게시 차트 — 상단 공급 / 하단 수요 박스 (696×329 캡처)</figcaption>
+    </figure>
+    <div class="chartnote"><span class="lbl">차트 위 메모</span>
+      "펀더멘탈 특이사항 X / <em>DXY 꺾인 근처 주목</em> / BTCUSD 롱 관점 유지 / 위 2가지 시나리오가 꺾인 다른 한번 매매에서 반등을 해주는지 체크"
+    </div>
+    <div class="body-note"><span class="lbl">본문 핵심</span>
+      상단 82,700~83,600 <b>공급</b>, 하단 81,500~82,200 <b>수요</b> 두 시나리오. 달러인덱스가 매물대에서 주춤 → gann·RW 모두 무난. <b>위 시나리오 흐름이 안 나오면 패스</b>, 지금은 딱히 매매할 구간이 아님.
+    </div>
+  </div>
+
+  <!-- 10/19 -->
+  <div class="card">
+    <h3>10/19 16:50 <small>BTCUSD 1시간봉</small></h3>
+    <p><span class="tag t-neut">레인지</span><span class="tag t-long">지지 확인 롱</span></p>
+    <figure>
+      <img src="img/06_1019_btcusd_1h.jpg" alt="2026-10-19 BTCUSD 1시간봉 시나리오 차트" loading="lazy">
+      <figcaption>10/19 게시 차트 — 레인지 하단 지지 확인 후 롱 (696×417 캡처)</figcaption>
+    </figure>
+    <div class="chartnote"><span class="lbl">차트 위 메모</span>
+      "10월 FOMC 까지는 펀더멘탈적으로 큰 상승, 하락 이슈는 없을 / <em>레인지 트레이딩이 좋아보임</em>"
+    </div>
+    <div class="body-note"><span class="lbl">본문 핵심</span>
+      FOMC까지 큰 흐름은 없을 것. <b>해당 구간에서 지지 받는지 확인한 뒤 롱</b> 관점.
+    </div>
+  </div>
+
+  <!-- 10/26 -->
+  <div class="card">
+    <h3>10/26 15:16 <small>비트 1시간봉</small></h3>
+    <p><span class="tag t-short">숏 우선</span><span class="tag t-neut">FOMC 전 관망</span></p>
+    <figure>
+      <img src="img/07_1026_btcusd_1h.jpg" alt="2026-10-26 비트 1시간봉 시나리오 차트" loading="lazy">
+      <figcaption>10/26 게시 차트 — 상단 숏 구간 / 하단 지지 판단 (696×446 캡처)</figcaption>
+    </figure>
+    <div class="chartnote"><span class="lbl">차트 위 메모</span>
+      상단 박스에 <em>"숏 구간"</em> / 하단 라인에 "지금부터 ~시 check / 지지라인에서 흐름 모임 판단 / <em>지지라인 안쪽이면 pass</em>"
+    </div>
+    <div class="body-note"><span class="lbl">본문 핵심</span>
+      롱보다 숏. 유가 상승이 인플레를 건드리고 있어 <b>FOMC가 지나야 롱</b>. FOMC 전까지 변동성은 낮을 것으로 예상.
+    </div>
+  </div>
+
+  <!-- 11/02 -->
+  <div class="card">
+    <h3>11/02 16:06 <small>비트 15분봉</small></h3>
+    <p><span class="tag t-short">숏만</span><span class="tag t-neut">안 오면 패스</span></p>
+    <figure>
+      <img src="img/08_1102_btcusd_15m.jpg" alt="2026-11-02 비트 15분봉 관점 차트" loading="lazy">
+      <figcaption>11/2 게시 차트 — 공급 박스 리테스트 후 하락 (696×358 캡처)</figcaption>
+    </figure>
+    <div class="chartnote"><span class="lbl">차트 위 메모</span>
+      별도 텍스트 없이 파란 <em>공급 박스</em>와 하락 화살표 경로만 표시 — 박스 리테스트 후 하락 시나리오.
+    </div>
+    <div class="body-note"><span class="lbl">본문 핵심</span>
+      위험자산 모두 하락 사이클이지만 숏이 압도적으로 우세하다고 보진 않음. 바이낸스 해킹으로 급락 후 <b>소강</b>. <b>롱 자리를 찾기보다 숏 자리가 오면 진입, 안 오면 패스</b>.
+    </div>
+  </div>
+
+  <!-- 11/09 -->
+  <div class="card">
+    <h3>11/09 17:14 <small>비트 15분봉</small></h3>
+    <p><span class="tag t-short">숏 우세</span></p>
+    <figure>
+      <img src="img/09_1109_btcusd_15m.jpg" alt="2026-11-09 비트 15분봉 관점 차트" loading="lazy">
+      <figcaption>11/9 게시 차트 — 두 개의 공급 박스 (696×428 캡처)</figcaption>
+    </figure>
+    <div class="chartnote"><span class="lbl">차트 위 메모</span>
+      "펀더멘탈 <em>숏 우세</em> / 기술적 반등 초 숏 우세 / (<em>75,000 기존 위로 정착 시 흐름 달라 볼 것</em>)"
+    </div>
+    <div class="body-note"><span class="lbl">본문 핵심</span>
+      위험자산은 숏. AI 하락 + 중동 헤지 수요로 금만 반등, 나스닥·비트는 숏 우세.
+    </div>
+  </div>
+
+  <!-- 11/18 -->
+  <div class="card">
+    <h3>11/18 15:52 <small>비트 1시간봉 + 횡보 로직 현황</small></h3>
+    <p><span class="tag t-neut">관망</span><span class="tag t-sys">횡보 로직</span></p>
+    <figure>
+      <img src="img/10_1118_btcusd_1h.jpg" alt="2026-11-18 비트 1시간봉 차트" loading="lazy">
+      <figcaption>11/18 게시 차트 — FOMC 의사록 대기 레인지 (696×252 캡처)</figcaption>
+    </figure>
+    <div class="chartnote"><span class="lbl">차트 위 메모</span>
+      "목요일 FOMC 의사록 기다리는 흐름 / 숏 그리고 시장, 중요 지지라인에 걸쳐 / 팔 만큼 팔았고, 마찬가지로 사야 할 이유도 없어 / <em>의사록 이후 기다리는게 좋아보임</em> / <em>수동 매매는 쉬어가는 타임</em>"
+    </div>
+    <figure>
+      <img src="img/11_1118_xauusd_1030_trades.jpg" alt="2026-11-18 횡보 로직 10월 현황 첨부" loading="lazy">
+      <figcaption>첨부 — 10/30 XAUUSD 매매 내역(횡보 로직 10월 현황)</figcaption>
+    </figure>
+    <div class="body-note"><span class="lbl">본문 핵심</span>
+      미 금리 이슈로 위험자산 급락. 방향을 단정하지 말고 <b>나온 흐름에 대응</b>. 시스템은 <b>횡보성 구간은 횡보 로직, 흐름 강하게 나올 때는 off 또는 추세 로직</b>. 오더블럭·유동성 체크.
+    </div>
+  </div>
+
+  <!-- 11/23 -->
+  <div class="card">
+    <h3>11/23 17:07 <small>비트 1시간봉</small></h3>
+    <p><span class="tag t-short">숏 길게</span><span class="tag t-neut">손익비 크게</span></p>
+    <figure>
+      <img src="img/12_1123_btcusd_1h.jpg" alt="2026-11-23 비트 1시간봉 시나리오 차트" loading="lazy">
+      <figcaption>11/23 게시 차트 — 상단 공급 / 중간 / 하단 수요 3개 박스 (696×361 캡처)</figcaption>
+    </figure>
+    <div class="chartnote"><span class="lbl">차트 위 메모</span>
+      텍스트 없이 박스 3개와 두 갈래 경로만: 62,000~63,700 상단 공급 / 60,300~61,000 중간 / <em>57,300~58,500 하단 수요</em>.
+    </div>
+    <div class="body-note"><span class="lbl">본문 핵심</span>
+      위험자산 롱을 길게 보기엔 부담. 12월 미 금리 인상 가능성이 큰 상승 이슈. <b>숏 자리는 길게 봐도 되고, 잦은 손절을 감수하되 손익비를 넉넉하게</b>.
+    </div>
+  </div>
+
+  <!-- 11/26 -->
+  <div class="card">
+    <h3>11/26 16:22 <small>비트 1시간봉</small></h3>
+    <p><span class="tag t-short">숏 유지</span><span class="tag t-neut">오늘은 매매 X</span></p>
+    <figure>
+      <img src="img/13_1126_btcusd_1h.jpg" alt="2026-11-26 비트 1시간봉 시나리오 차트" loading="lazy">
+      <figcaption>11/26 게시 차트 — 숏 자리 1/2 비중 / 롱은 구간에 오면 (696×381 캡처)</figcaption>
+    </figure>
+    <div class="chartnote"><span class="lbl">차트 위 메모</span>
+      상단 81,500~82,000 → "<em>해당 구간 숏 자리 나오면 1/2 비중으로만 짧게 대응</em>"<br>
+      하단 80,000~80,700 → "<em>해당 구간에서 long 관점, 안 오면까지 보는 것 X</em>"
+    </div>
+    <div class="body-note"><span class="lbl">본문 핵심</span>
+      현물 매수하기엔 부담스러운 자리, 상승 모멘텀 자체가 없음. 젠슨황 복귀는 단발성. 12월 FOMC 인상 → 숏 관점 유지. 추수감사절이라 유동성 부족.<br>
+      <b>세션 시간 공지</b>: 서머타임 아닌 현재 <b>런던 17:00 / 뉴욕 23:30</b>(한국시간).
+    </div>
+  </div>
+
+  <!-- 12/05 -->
+  <div class="card">
+    <h3>12/05 18:15 <small>BTCUSDT 1주봉 (현물 관점)</small></h3>
+    <p><span class="tag t-long">1차 매집 구간</span><span class="tag t-neut">주봉</span></p>
+    <figure>
+      <img src="img/14_1205_btcusdt_1w.jpg" alt="2026-12-05 BTCUSDT 주봉 매집 구간 차트" loading="lazy">
+      <figcaption>12/5 게시 이미지 — 주봉 2024~2029 타임라인과 수요 박스 (480×648)</figcaption>
+    </figure>
+    <div class="chartnote"><span class="lbl">차트 위 메모</span>
+      주봉 41,000~45,000 <em>회색 수요 박스</em>. 경로 두 갈래: 박스 안에서 반등 → 75,000대 회복 / 박스 이탈 → 더 아래.
+    </div>
+    <div class="body-note"><span class="lbl">본문 핵심</span>
+      "비트가 양자 이슈로 암호가 풀린다"는 주장은 <b>0에 수렴한다에 베팅하는 것</b>이라는 의견과, 기득권 세력의 움직임이라는 의견 두 가지. 정답은 아무도 모르지만 <b>현재 구간이 1차 매집 구간</b>. 현물은 자본 대비 대응의 영역.
+    </div>
+  </div>
+
+  <!-- 12/11 -->
+  <div class="card">
+    <h3>12/11 15:48 <small>비트 15분봉 (금요일)</small></h3>
+    <p><span class="tag t-long">롱 관점</span><span class="tag t-short">숏은 길게</span></p>
+    <figure>
+      <img src="img/15_1211_btcusd_15m.jpg" alt="2026-12-11 비트 15분봉 시나리오 차트" loading="lazy">
+      <figcaption>12/11 게시 차트 — CPI 발표 후 시나리오 (696×285 캡처)</figcaption>
+    </figure>
+    <div class="chartnote"><span class="lbl">차트 위 메모</span>
+      상단 레벨(87,300 부근)에 "<em>해당 구간 스윕에 진다면</em>" / 하단 83,500~84,300 수요 박스에 "<em>choch 확인 시 눌림에 long 관점 가능</em>"
+    </div>
+    <div class="body-note"><span class="lbl">본문 핵심</span>
+      CPI 예상 부합, 금리는 인상, 내년 1~3회 추가 인상 분위기. 비트만 하락폭이 커서 <b>약간 반등 후 재차 하락</b> 모션. <b>long은 짧게, short 구간까지 오면 short을 long보다 길게</b>.
+    </div>
+  </div>
+
+  <!-- 12/14 -->
+  <div class="card">
+    <h3>12/14 18:11 <small>비트 15분봉 (월요일)</small></h3>
+    <p><span class="tag t-long">구조 전환 롱</span><span class="tag t-neut">런던 스윕 체크</span></p>
+    <figure>
+      <img src="img/16_1214_btcusd_15m.jpg" alt="2026-12-14 비트 15분봉 시나리오 차트" loading="lazy">
+      <figcaption>12/14 게시 차트 — 두 개의 수요 박스로 내려오는 경로 (696×326 캡처)</figcaption>
+    </figure>
+    <div class="chartnote"><span class="lbl">차트 위 메모</span>
+      텍스트 없이 <em>연두색 수요 박스 2개</em>(45,100~45,600 / 44,300~45,200)와 지그재그 하락·반등 경로. 현재가 46,341 부근.
+    </div>
+    <div class="body-note"><span class="lbl">본문 핵심</span>
+      <b>미장 오픈 전후에 런던 자리 스윕이 나오는지</b> 체크. 롱을 잡는다면 <b>해당 구간에서 구조 변환(전환)이 나오면</b> 노려볼 것. 익일 밤 10시 30분 PPI 발표.
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>12/14 18:26 <small>스터디 기수방 안내 + 인증</small></h3>
+    <p><span class="tag t-sys">스터디</span></p>
+    <figure>
+      <img src="img/17_1214_study_mt5.jpg" alt="스터디방 MT5 매매 내역 인증" loading="lazy">
+      <img src="img/18_1214_study_talk.jpg" alt="스터디방 수익 인증 대화" loading="lazy">
+      <figcaption>첨부 — 스터디방 참여자 매매 내역(MT5)과 수익 인증 캡처</figcaption>
+    </figure>
+    <div class="body-note"><span class="lbl">본문 핵심</span>
+      초기 10여 명으로 스터디 진행 중, 교육 완료 후 순차 입장. <b>기존 횡보 시스템 + 새 추세 시스템 2개</b>를 장에 맞게 대응, 자본 대비 +20% 이상 수익 사례도 있음. 시스템이 주력이지만 SMC·ICT 등 의견도 나눔. <b>시장을 이기려 하기보다 세력과 같이 움직이는 관점</b>.
+    </div>
+  </div>
+
+  <!-- 12/16 -->
+  <div class="card">
+    <h3>12/16 17:19 <small>비트 15분봉 (오늘)</small></h3>
+    <p><span class="tag t-short">숏 타점</span><span class="tag t-neut">추격 금지</span></p>
+    <figure>
+      <img src="img/19_1216_btcusd_15m.jpg" alt="2026-12-16 비트 15분봉 시나리오 차트" loading="lazy">
+      <figcaption>12/16 게시 차트 (원본 1280×756) — 현재가 44,797.62</figcaption>
+    </figure>
+    <div class="chartnote"><span class="lbl">차트 위 메모</span>
+      공급 박스(45,000~45,300) 위에 "<em>유동성 스윕은 후, 해당 유동성이 블리고 하방 MSS or ChoCH 확인 시 short 타점</em>"<br>
+      아래쪽 화살표에 "<em>밀리며 먼저 눌린다면 short 관점 X</em>"
+    </div>
+    <div class="body-note"><span class="lbl">본문 핵심</span>
+      나스닥은 금리 + 엔비디아 약세, <b>골드는 3,650 지지가 중요</b>. 비트는 ETF 자금이 계속 빠지는 중. 방향은 <b>하방 우선</b>이되, 지표가 약하게 나오면 반등이 크게 나올 수 있어 <b>저점에서 따라 들어가는 숏은 조심</b>.
+    </div>
+  </div>
+</section>
+
+<section id="notice">
+  <h2><span class="num">4</span>채널 공지·운용 안내</h2>
+
+  <div class="card">
+    <h3>고정 공지 — 인디케이터 무료 신청</h3>
+    <ol class="steps">
+      <li>유튜브 구독 + 아무 영상에 댓글 1개</li>
+      <li>구독 캡처 + 댓글 캡처 2장을 <b>@tdnote</b> DM으로 전송</li>
+      <li>TradingView 아이디 함께 전달</li>
+      <li>24시간 내 초대 전용 스크립트 권한 부여 → 트레이딩뷰 지표 창의 <b>초대전용 탭</b>에서 사용</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>시스템트레이딩 기수방 (스터디)</h3>
+    <p>12/9 공지. 모두 무료, 조건은 <b>데이터 공유</b> 하나. 성과 좋은 분 선착순 10명부터 시작 후 추가 초대. 아래 신청 양식 제출 → 순차 연락.</p>
+    <ul class="linklist">
+      <li><span class="t">참여 신청 폼</span><a href="https://docs.google.com/forms/d/e/1FAIpQLScePro1Y5vjPCVifFVDnQMjcvWzbNB6yAyLF6j-jvbAvT4_UA/viewform" target="_blank" rel="noopener">docs.google.com/forms/.../트레이딩노트 시스템트레이딩 기수방 참여 신청</a></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>같이 올라온 유튜브 영상</h3>
+    <ul class="linklist">
+      <li><span class="t">09/17 · 한강뷰 사는 전업투자자는 이렇게 매매합니다</span><a href="https://youtu.be/p4-bVyGLhWU" target="_blank" rel="noopener">youtu.be/p4-bVyGLhWU</a></li>
+      <li><span class="t">09/27 · 수동 트레이딩 교육 (+128,000$ 한 건)</span><a href="https://youtu.be/7ZxeIuqUjPQ" target="_blank" rel="noopener">youtu.be/7ZxeIuqUjPQ</a></li>
+      <li><span class="t">10/06 · 1시간·5분봉 데이트레이딩</span><a href="https://youtu.be/hTj9ifoPoyg" target="_blank" rel="noopener">youtu.be/hTj9ifoPoyg</a></li>
+      <li><span class="t">10/18 · 손절의 기준과 원칙 (골드 90일 스윕)</span><a href="https://youtu.be/8KU4CZ-PwEQ" target="_blank" rel="noopener">youtu.be/8KU4CZ-PwEQ</a></li>
+      <li><span class="t">10/26 · 같은 룰 두 번, 구조 전환의 급</span><a href="https://youtu.be/udifwke283M" target="_blank" rel="noopener">youtu.be/udifwke283M</a></li>
+      <li><span class="t">11/03 · 전업투자자의 아침 루틴 10분</span><a href="https://youtu.be/UOmt_6lSv1w" target="_blank" rel="noopener">youtu.be/UOmt_6lSv1w</a></li>
+      <li><span class="t">11/17 · 차트 공부 순서 5단계</span><a href="https://youtu.be/sNBJvlHobPo" target="_blank" rel="noopener">youtu.be/sNBJvlHobPo</a></li>
+      <li><span class="t">12/08 · 봉을 바꾸는 날, 차트에 선 2개</span><a href="https://youtu.be/Su41m8ALzgE" target="_blank" rel="noopener">youtu.be/Su41m8ALzgE</a></li>
+    </ul>
+  </div>
+
+  <div class="warn">
+    <b>읽는 요령</b> — 이 채널의 차트는 <b>시나리오(가정)</b>입니다. 대부분 "이 자리 오면 대응, 안 오면 패스" 형태이고, 실제 진입 여부는 그날 흐름으로 판단합니다. 레벨은 차트 축에 적힌 값을 옮긴 것이라 봉·호가에 따라 조금씩 다를 수 있습니다.
+  </div>
+</section>
+
+<footer>
+  출처: 텔레그램 채널 「트레이딩노트 - 전략&amp;인디케이터&amp;시스템트레이딩 정보 공유」 (비공개 채널, 2026-09-17 ~ 2026-12-16 전체 27건).<br>
+  9/28·10/6·12/16 이미지는 원본 화질, 나머지는 채널 화면에서 확보한 이미지입니다. 정리: 2026-12-16.
+</footer>
+
+</div>
+</body>
+</html>
